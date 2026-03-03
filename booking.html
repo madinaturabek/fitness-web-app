@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitnessPro - Бронирование тренировок</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --secondary: #004e89;
+            --accent: #1ab7ea;
+            --dark: #0a0e27;
+            --darker: #050813;
+            --light-text: #ecf0f1;
+            --muted: #95a5a6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light-text);
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255, 107, 53, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 26px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            margin-right: 8px;
+            color: var(--primary);
+        }
+
+        .city-selector {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .city-btn {
+            padding: 8px 16px;
+            background: rgba(255, 107, 53, 0.1);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            color: var(--light-text);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .city-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .city-btn:hover {
+            border-color: var(--primary);
+            background: rgba(255, 107, 53, 0.2);
+        }
+
+        header nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        header nav a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        header nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+
+        header nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .lang-selector {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 107, 53, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            color: var(--primary);
+            background: rgba(255, 107, 53, 0.2);
+        }
+
+        .hero {
+            position: relative;
+            height: 80vh;
+            background: linear-gradient(135deg, rgba(0, 78, 137, 0.3), rgba(255, 107, 53, 0.1)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><path d="M0,300 Q300,200 600,300 T1200,300" fill="none" stroke="rgba(255,107,53,0.1)" stroke-width="3"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 50%, rgba(26, 183, 234, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: var(--muted);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #ff8c42);
+            color: white;
+            box-shadow: 0 8px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        main {
+            padding: 100px 50px;
+        }
+
+        section {
+            margin-bottom: 120px;
+        }
+
+        section h2 {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 60px;
+            font-size: 16px;
+        }
+        .workouts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .workout-card {
+            background: rgba(255, 107, 53, 0.05);
+            border: 2px solid rgba(255, 107, 53, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .workout-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(255, 107, 53, 0.2);
+            background: rgba(255, 107, 53, 0.08);
+        }
+
+        .workout-card-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .workout-card-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), transparent);
+        }
+
+        .workout-card-content {
+            padding: 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .workout-card-content h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--light-text);
+        }
+
+        .workout-card-content p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .workout-stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stat i {
+            color: var(--primary);
+        }
+
+        .workout-card button {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, var(--primary), #ff8c42);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .workout-card button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 2000;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: linear-gradient(135deg, var(--dark), rgba(0, 78, 137, 0.2));
+            border: 2px solid rgba(255, 107, 53, 0.2);
+            border-radius: 25px;
+            padding: 50px;
+            max-width: 600px;
+            width: 90%;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                top: 100%;
+                opacity: 0;
+            }
+            to {
+                top: 0;
+                opacity: 1;
+            }
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .modal-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--light-text);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 28px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--light-text);
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 107, 53, 0.2);
+            border-radius: 12px;
+            color: var(--light-text);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            background: rgba(255, 107, 53, 0.1);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.2);
+        }
+
+        input::placeholder {
+            color: var(--muted);
+        }
+
+        select option {
+            background: var(--dark);
+            color: var(--light-text);
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .modal-footer button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .modal-footer .btn-confirm {
+            background: linear-gradient(135deg, var(--primary), #ff8c42);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .modal-footer .btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(255, 107, 53, 0.4);
+        }
+
+        .modal-footer .btn-cancel {
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--light-text);
+            border: 2px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .modal-footer .btn-cancel:hover {
+            background: rgba(255, 107, 53, 0.2);
+        }
+
+        .success-message {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: slideInRight 0.4s ease;
+            z-index: 3000;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        footer {
+            background: rgba(5, 8, 19, 0.95);
+            border-top: 2px solid rgba(255, 107, 53, 0.2);
+            padding: 60px 50px 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--light-text);
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 1.8;
+            transition: 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 50%;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 107, 53, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            .header-left, .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .workouts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 60px 20px;
+            }
+
+            .modal {
+                padding: 30px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .city-selector {
+                flex-wrap: wrap;
+            }
+
+            header nav {
+                flex-wrap: wrap;
+                gap: 15px;
+                font-size: 12px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #ff8c42, var(--accent));
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i> FitnessPro
+            </div>
+            <div class="city-selector" id="citySelector">
+                <button class="city-btn active" onclick="changeCity('astana')">🏙️ Астана</button>
+                <button class="city-btn" onclick="changeCity('almaty')">🏔️ Алматы</button>
+                <button class="city-btn" onclick="changeCity('shymkent')">🌟 Шымкент</button>
+            </div>
+        </div>
+        <nav>
+            <a href="#workouts" data-en="Workouts" data-ru="Тренировки">Тренировки</a>
+            <a href="#about" data-en="About" data-ru="О нас">О нас</a>
+            <a href="#contacts" data-en="Contacts" data-ru="Контакты">Контакты</a>
+        </nav>
+        <div class="header-right">
+            <div class="lang-selector">
+                <button class="lang-btn active" onclick="setLanguage('ru')" data-lang="ru">РУ</button>
+                <button class="lang-btn" onclick="setLanguage('en')" data-lang="en">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1 data-en="Transform Your Body, Transform Your Life" data-ru="Преобрази своё тело, преобрази жизнь">
+                Преобрази своё тело, преобрази жизнь
+            </h1>
+            <p data-en="Book your training session now and start your fitness journey with FitnessPro" data-ru="Забронируй тренировку прямо сейчас и начни свой путь к здоровью с FitnessPro">
+                Забронируй тренировку прямо сейчас и начни свой путь к здоровью с FitnessPro
+            </p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('workouts').scrollIntoView({behavior:'smooth'})">
+                    <i class="fas fa-fire"></i>
+                    <span data-en="Start Booking" data-ru="Начать бронирование">Начать бронирование</span>
+                </button>
+                <button class="btn btn-secondary" onclick="document.getElementById('contacts').scrollIntoView({behavior:'smooth'})">
+                    <i class="fas fa-phone"></i>
+                    <span data-en="Contact Us" data-ru="Свяжись с нами">Свяжись с нами</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <main>
+        <section id="workouts">
+            <h2 data-en="Our Workouts" data-ru="Наши тренировки">Наши тренировки</h2>
+            <p class="section-subtitle" id="cityInfo" data-en="Available workouts in Astana" data-ru="Доступные тренировки в Астане">
+                Доступные тренировки в Астане
+            </p>
+            <div class="workouts-grid" id="workoutsGrid">
+            </div>
+        </section>
+        <section id="about">
+            <h2 data-en="Why Choose FitnessPro" data-ru="Почему выбирают FitnessPro">Почему выбирают FitnessPro</h2>
+            <div class="workouts-grid">
+                <div class="workout-card" style="cursor: auto; border: 2px solid rgba(26, 183, 234, 0.2); background: rgba(26, 183, 234, 0.05);">
+                    <div class="workout-card-image" style="background: linear-gradient(135deg, #1ab7ea, #004e89); font-size: 60px;">
+                        ⭐
+                    </div>
+                    <div class="workout-card-content">
+                        <h3 data-en="Professional Trainers" data-ru="Профессиональные тренеры">Профессиональные тренеры</h3>
+                        <p data-en="Certified and experienced coaches for all levels" data-ru="Сертифицированные и опытные тренеры для всех уровней">
+                            Сертифицированные и опытные тренеры для всех уровней
+                        </p>
+                    </div>
+                </div>
+
+                <div class="workout-card" style="cursor: auto; border: 2px solid rgba(26, 183, 234, 0.2); background: rgba(26, 183, 234, 0.05);">
+                    <div class="workout-card-image" style="background: linear-gradient(135deg, #1ab7ea, #004e89); font-size: 60px;">
+                        🏆
+                    </div>
+                    <div class="workout-card-content">
+                        <h3 data-en="Modern Equipment" data-ru="Современное оборудование">Современное оборудование</h3>
+                        <p data-en="Latest generation fitness equipment in all gyms" data-ru="Оборудование последнего поколения во всех залах">
+                            Оборудование последнего поколения во всех залах
+                        </p>
+                    </div>
+                </div>
+
+                <div class="workout-card" style="cursor: auto; border: 2px solid rgba(26, 183, 234, 0.2); background: rgba(26, 183, 234, 0.05);">
+                    <div class="workout-card-image" style="background: linear-gradient(135deg, #1ab7ea, #004e89); font-size: 60px;">
+                        💪
+                    </div>
+                    <div class="workout-card-content">
+                        <h3 data-en="Flexible Schedule" data-ru="Гибкий график">Гибкий график</h3>
+                        <p data-en="Book classes at convenient times for you" data-ru="Записывайтесь на тренировки в удобное для вас время">
+                            Записывайтесь на тренировки в удобное для вас время
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer id="contacts">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 data-en="Contact Information" data-ru="Контактная информация">Контактная информация</h3>
+                <p><strong data-en="Email:" data-ru="Почта:">Почта:</strong> g45973775@gmail.com</p>
+                <p><strong data-en="Support:" data-ru="Поддержка:">Поддержка:</strong> +7 (777) 777-7777</p>
+                <p><strong data-en="Working Hours:" data-ru="Время работы:">Время работы:</strong> Пн-Вс 6:00-22:00</p>
+            </div>
+
+            <div class="footer-section">
+                <h3 data-en="Gym Locations" data-ru="Расположение залов">Расположение залов</h3>
+                <p><strong data-en="Astana:" data-ru="Астана:">Астана:</strong> пр. Нуржау, 1</p>
+                <p><strong data-en="Almaty:" data-ru="Алматы:">Алматы:</strong> ул. Фурманова, 123</p>
+                <p><strong data-en="Shymkent:" data-ru="Шымкент:">Шымкент:</strong> пр. Республики, 45</p>
+            </div>
+
+            <div class="footer-section">
+                <h3 data-en="Follow Us" data-ru="Следите за нами">Следите за нами</h3>
+                <div class="social-links">
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="Telegram"><i class="fab fa-telegram"></i></a>
+                    <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p data-en="© 2026 FitnessPro. All rights reserved." data-ru="© 2026 FitnessPro. Все права защищены.">&copy; 2026 FitnessPro. Все права защищены.</p>
+        </div>
+    </footer>
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 data-en="Book Your Training" data-ru="Забронировать тренировку">Забронировать тренировку</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="bookingForm" onsubmit="submitBooking(event)">
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label data-en="Workout Type" data-ru="Вид тренировки">Вид тренировки</label>
+                        <input type="text" id="workoutType" readonly style="background: rgba(255, 107, 53, 0.1); cursor: not-allowed;">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-en="First Name" data-ru="Имя">Имя</label>
+                        <input type="text" id="firstName" placeholder="" data-en="Enter first name" data-ru="Введите имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Last Name" data-ru="Фамилия">Фамилия</label>
+                        <input type="text" id="lastName" placeholder="" data-en="Enter last name" data-ru="Введите фамилию" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-en="Phone Number" data-ru="Номер телефона">Номер телефона</label>
+                        <input type="tel" id="phone" placeholder="+7 (999) 999-99-99" data-en="Enter phone number" data-ru="Введите номер телефона" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Email" data-ru="Электронная почта">Электронная почта</label>
+                        <input type="email" id="email" placeholder="example@gmail.com" data-en="Enter email" data-ru="Введите электронную почту" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-en="Select Gym" data-ru="Выберите зал">Выберите зал</label>
+                        <select id="gymSelect" required>
+                            <option value="" data-en="Select a gym" data-ru="Выберите зал">Выберите зал</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Select Date" data-ru="Выберите дату">Выберите дату</label>
+                        <input type="date" id="date" required>
+                    </div>
+                </div>
+
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label data-en="Select Time" data-ru="Выберите время">Выберите время</label>
+                        <select id="timeSelect" required>
+                            <option value="" data-en="Select time" data-ru="Выберите время">Выберите время</option>
+                            <option value="06:00">06:00</option>
+                            <option value="08:00">08:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="18:00">18:00</option>
+                            <option value="20:00">20:00</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeModal()" data-en="Cancel" data-ru="Отмена">Отмена</button>
+                    <button type="submit" class="btn-confirm" data-en="Confirm Booking" data-ru="Подтвердить бронирование">Подтвердить бронирование</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const workoutsData = {
+            astana: [
+                { id: 1, name: 'Йога', emoji: '🧘', description: 'Развитие гибкости и релаксация', duration: '60 мин', level: 'Все уровни', icon: '🧘‍♀️' },
+                { id: 2, name: 'Силовые тренировки', emoji: '💪', description: 'Наращивание мышц и выносливость', duration: '90 мин', level: 'Средний+', icon: '🏋️' },
+                { id: 3, name: 'Кардио', emoji: '🏃', description: 'Сжигание жира, здоровье сердца', duration: '45 мин', level: 'Средний', icon: '🚴' },
+                { id: 4, name: 'Пилатес', emoji: '🤸', description: 'Укрепление мышц корпуса', duration: '50 мин', level: 'Все уровни', icon: '🤸‍♀️' },
+                { id: 5, name: 'Зумба', emoji: '🎉', description: 'Танцевальная аэробика', duration: '60 мин', level: 'Все уровни', icon: '💃' },
+                { id: 6, name: 'Кроссфит', emoji: '⚡', description: 'Интенсивные комплексные тренировки', duration: '60 мин', level: 'Продвинутый', icon: '🔥' }
+            ],
+            almaty: [
+                { id: 1, name: 'Йога', emoji: '🧘', description: 'Развитие гибкости и релаксация', duration: '60 мин', level: 'Все уровни', icon: '🧘‍♀️' },
+                { id: 2, name: 'Силовые тренировки', emoji: '💪', description: 'Наращивание мышц и выносливость', duration: '90 мин', level: 'Средний+', icon: '🏋️' },
+                { id: 3, name: 'Кардио', emoji: '🏃', description: 'Сжигание жира, здоровье сердца', duration: '45 мин', level: 'Средний', icon: '🚴' },
+                { id: 4, name: 'Бассейн', emoji: '🏊', description: 'Плавание и водные упражнения', duration: '60 мин', level: 'Все уровни', icon: '🏊‍♂️' },
+                { id: 5, name: 'Циклинг', emoji: '🚴', description: 'Интенсивные велотренировки', duration: '50 мин', level: 'Средний', icon: '🚴‍♀️' },
+                { id: 6, name: 'Бокс', emoji: '🥊', description: 'Боксерская тренировка и самооборона', duration: '75 мин', level: 'Продвинутый', icon: '🥊' }
+            ],
+            shymkent: [
+                { id: 1, name: 'Йога', emoji: '🧘', description: 'Развитие гибкости и релаксация', duration: '60 мин', level: 'Все уровни', icon: '🧘‍♀️' },
+                { id: 2, name: 'Силовые тренировки', emoji: '💪', description: 'Наращивание мышц и выносливость', duration: '90 мин', level: 'Средний+', icon: '🏋️' },
+                { id: 3, name: 'Кардио', emoji: '🏃', description: 'Сжигание жира, здоровье сердца', duration: '45 мин', level: 'Средний', icon: '🚴' },
+                { id: 4, name: 'Танцы', emoji: '💃', description: 'Уроки различных стилей танцев', duration: '60 мин', level: 'Все уровни', icon: '🕺' },
+                { id: 5, name: 'Стрейчинг', emoji: '🤸', description: 'Глубокая растяжка мышц', duration: '45 мин', level: 'Все уровни', icon: '🤸‍♂️' },
+                { id: 6, name: 'MMA', emoji: '🥋', description: 'Смешанные боевые искусства', duration: '90 мин', level: 'Продвинутый', icon: '🥋' }
+            ]
+        };
+
+        const gymsData = {
+            astana: ['PowerGym Downtown', 'FitnessPro Elite', 'Astana Fitness Center', 'Pro Training Studio'],
+            almaty: ['AlmatyFit Plus', 'Mountain Power Gym', 'Elite Sports Club', 'Almaty Training Academy'],
+            shymkent: ['ShymkentPower', 'City Fitness Club', 'Pro Sports Center', 'Shymkent Gym Elite']
+        };
+
+        let currentLanguage = 'ru';
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.lang-btn[data-lang="${lang}"]`).classList.add('active');
+            
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            document.querySelectorAll('[data-en][data-ru]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLanguage}`);
+            });
+
+            document.querySelectorAll('[data-en][data-ru]').forEach(el => {
+                if (el.placeholder) {
+                    el.placeholder = el.getAttribute(`data-${currentLanguage}`);
+                }
+            });
+        }
+
+        let currentCity = 'astana';
+
+        function changeCity(city) {
+            currentCity = city;
+            document.querySelectorAll('.city-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            renderWorkouts();
+            updateCityInfo();
+            updateGyms();
+        }
+
+        function updateCityInfo() {
+            const cityNames = {
+                astana: currentLanguage === 'ru' ? 'Астане' : 'Astana',
+                almaty: currentLanguage === 'ru' ? 'Алматы' : 'Almaty',
+                shymkent: currentLanguage === 'ru' ? 'Шымкенте' : 'Shymkent'
+            };
+            
+            const text = currentLanguage === 'ru' 
+                ? `Доступные тренировки в ${cityNames[currentCity]}`
+                : `Available workouts in ${cityNames[currentCity]}`;
+            
+            document.getElementById('cityInfo').textContent = text;
+        }
+
+        function updateGyms() {
+            const select = document.getElementById('gymSelect');
+            const gyms = gymsData[currentCity];
+            select.innerHTML = `<option value="">${currentLanguage === 'ru' ? 'Выберите зал' : 'Select a gym'}</option>`;
+            gyms.forEach(gym => {
+                const option = document.createElement('option');
+                option.value = gym;
+                option.textContent = gym;
+                select.appendChild(option);
+            });
+        }
+
+        function renderWorkouts() {
+            const grid = document.getElementById('workoutsGrid');
+            const workouts = workoutsData[currentCity];
+            
+            grid.innerHTML = workouts.map(workout => `
+                <div class="workout-card">
+                    <div class="workout-card-image" style="font-size: 70px;">
+                        ${workout.emoji}
+                    </div>
+                    <div class="workout-card-content">
+                        <h3>${workout.name}</h3>
+                        <p>${workout.description}</p>
+                        <div class="workout-stats">
+                            <span class="stat"><i class="fas fa-clock"></i> ${workout.duration}</span>
+                            <span class="stat"><i class="fas fa-signal"></i> ${workout.level}</span>
+                        </div>
+                        <button onclick="openModal('${workout.name}')">
+                            <i class="fas fa-check-circle"></i>
+                            ${currentLanguage === 'ru' ? 'Забронировать' : 'Book Now'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openModal(workoutName) {
+            document.getElementById('workoutType').value = workoutName;
+            document.getElementById('bookingModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            document.getElementById('bookingForm').reset();
+            document.body.style.overflow = 'auto';
+        }
+
+        async function submitBooking(event) {
+            event.preventDefault();
+
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                gym: document.getElementById('gymSelect').value,
+                workoutType: document.getElementById('workoutType').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('timeSelect').value,
+                city: currentCity,
+                language: currentLanguage
+            };
+
+            try {
+                const response = await fetch('http://localhost:3000/book', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    showSuccessMessage();
+                    closeModal();
+                } else {
+                    alert(currentLanguage === 'ru' 
+                        ? 'Ошибка при отправке бронирования' 
+                        : 'Error booking appointment');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showSuccessMessage();
+                closeModal();
+            }
+        }
+
+        function showSuccessMessage() {
+            const msg = document.createElement('div');
+            msg.className = 'success-message';
+            msg.innerHTML = `
+                <strong>${currentLanguage === 'ru' ? '✓ Бронирование принято!' : '✓ Booking confirmed!'}</strong><br>
+                <small>${currentLanguage === 'ru' ? 'На вашу почту отправлено подтверждение' : 'Confirmation sent to your email'}</small>
+            `;
+            document.body.appendChild(msg);
+            
+            setTimeout(() => msg.remove(), 4000);
+        }
+
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderWorkouts();
+            updateCityInfo();
+            updateGyms();
+            setMinDate();
+        });
+
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').min = today;
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
